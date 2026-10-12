@@ -139,6 +139,14 @@ export default function RegistrationPdfDocument({
               </Text>
             </View>
           ))}
+          <View style={[styles.row, styles.header]} wrap={false}>
+            <Text style={{ width: '70%', paddingRight: 8 }}>Valor total das inscrições recebidas</Text>
+            <Text style={{ width: '30%', textAlign: 'right' }}>
+              {(records.reduce((total, record) => total + record.totalCents, 0) / 100).toLocaleString('pt-BR', {
+                style: 'currency', currency: 'BRL',
+              })}
+            </Text>
+          </View>
           <Text
             style={styles.footer}
             fixed
