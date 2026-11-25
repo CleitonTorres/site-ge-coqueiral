@@ -23,7 +23,7 @@ export async function GET(req: NextRequest) {
     }
     const collection = db.collection('registrations');
     const [records, total, slugs] = await Promise.all([
-      collection.find(filter, {projection: {_id: 0, registrationId: 1, protocol: 1, slug: 1, answers: 1, kits: 1, totalCents: 1, submittedAt: 1, documents: 1, driveFolderId: 1, formSnapshot: 1}}).sort({submittedAt: -1, _id: -1}).skip((page - 1) * 25).limit(25).maxTimeMS(8000).toArray(),
+      collection.find(filter, {projection: {_id: 0, registrationId: 1, protocol: 1, slug: 1, answers: 1, kits: 1, totalCents: 1, registrationFeeCents: 1, submittedAt: 1, documents: 1, driveFolderId: 1, formSnapshot: 1}}).sort({submittedAt: -1, _id: -1}).skip((page - 1) * 25).limit(25).maxTimeMS(8000).toArray(),
       collection.countDocuments(filter, {maxTimeMS: 8000}),
       collection.distinct('slug', {status: 'completed'}, {maxTimeMS: 8000}),
     ]);

@@ -38,3 +38,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Credenciais bancárias
+*.key
+*.csr
+*.cer
+*.crt
+*.p12
+*.pfx

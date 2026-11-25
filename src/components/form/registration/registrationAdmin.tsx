@@ -403,6 +403,13 @@ export default function RegistrationAdmin() {
                         />
                       </div>
                     </div>
+                    <div className={styles.field}>
+                      <label htmlFor="pix-expiration">Prazo para pagamento do Pix (horas)</label>
+                      <input id="pix-expiration" type="number" min={1} max={720} required
+                        value={draft.pixExpirationHours ?? 24}
+                        onChange={(e) => update("pixExpirationHours", Number(e.target.value))} />
+                      <p className={styles.hint}>Padrão: 24 horas a partir da criação da cobrança. Configuração para a integração Pix; o pagamento continua sujeito à conferência.</p>
+                    </div>
                     <h3>Campos do formulário</h3>
                     {draft.fields.map((field, index) => (
                       <div className={styles.panel} key={field.id}>
@@ -505,10 +512,16 @@ export default function RegistrationAdmin() {
                     >
                       Adicionar campo
                     </button>
+                    <div className={styles.field}>
+                      <label htmlFor="registration-fee">Taxa fixa de inscrição (R$)</label>
+                      <input id="registration-fee" type="number" min={0} max={100000} step="0.01"
+                        value={(draft.registrationFeeCents ?? 0) / 100}
+                        onChange={(e) => update("registrationFeeCents", Math.round(Number(e.target.value) * 100))} />
+                      <p className={styles.hint}>Use zero para não cobrar taxa. Quando há taxa, a compra de kits é opcional.</p>
+                    </div>
                     <h3>Kits e quantidades</h3>
                     <p className={styles.hint}>
-                      O participante informa a quantidade de cada item. Sem
-                      kits, o formulário não calcula valores.
+                      O participante informa a quantidade de cada item. Os kits escolhidos são somados à taxa fixa.
                     </p>
                     {draft.kits.map((kit, index) => {
                       const patch = (value: Partial<typeof kit>) =>

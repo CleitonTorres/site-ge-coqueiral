@@ -446,6 +446,17 @@ function Page() {
             <span>Gere listas de inscrições e cartelas de tickets em PDF.</span>
             <small>Preparar PDF →</small>
           </button>
+          {canEditLinktree && (
+            <a
+              className={styles.cardActions}
+              href="/administrativo/area-restrita/cobrancas"
+            >
+              <span className={styles.actionNumber} aria-hidden="true">08</span>
+              <strong>Cobranças Pix</strong>
+              <span>Emita cobranças avulsas e taxas de contribuição.</span>
+              <small>Abrir cobranças Pix →</small>
+            </a>
+          )}
         </nav>
         {actions === 7 && (
           <div id="impressao-inscricoes">

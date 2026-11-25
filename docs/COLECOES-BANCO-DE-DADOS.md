@@ -111,7 +111,7 @@ O fluxo normal é `authorized → processing → completed`. Os estados do e-mai
 
 Os comprovantes ficam no Google Drive, não como arquivos binários no MongoDB. O servidor organiza uma subpasta pelo slug do formulário e uma pasta por inscrição, identificada pelo protocolo e, quando disponível, pelo primeiro nome. Também grava um arquivo `inscricao.json` no Drive.
 
-A área administrativa lista registros com `status: completed`, com paginação e filtro por formulário. A conclusão confirma o recebimento da inscrição; o pagamento ainda deve ser conferido pela organização. Não há campo de aprovação de pagamento nesse fluxo analisado.
+A área administrativa lista registros com `status: completed`, com paginação e filtro por formulário. A conclusão confirma o recebimento da inscrição; o pagamento ainda deve ser conferido pela organização. Novas inscrições possuem `payment`, separado da conclusão do envio; veja `PIX-SICREDI.md`. Registros antigos sem esse objeto não devem ser interpretados como pagos.
 
 Referências: `site-coqueiral/src/app/api/inscricoes/autorizar/route.ts`, `src/server/registration-protocol.ts`, `src/app/api/inscricoes/recebidas/route.ts`, `src/server/email/registration-notification.ts` e `server-coqueiral/src/scripts/registrations.ts`.
 

@@ -61,7 +61,8 @@ export default function RegistrationFormView({ slug }: { slug: string }) {
     setError("");
   };
   
-  const total =
+  const fee = form?.registrationFeeCents ?? 0;
+  const kitTotal =
     form?.kits.reduce(
       (sum, kit) => sum + (quantities[kit.id] || 0) * kit.priceCents,
       0,
@@ -295,6 +296,8 @@ export default function RegistrationFormView({ slug }: { slug: string }) {
                     <input id="participant-email" type="email" autoComplete="email" required maxLength={254} value={email} onChange={event => {invalidate(); setEmail(event.target.value);}} />
                     <p className={styles.hint}>Enviaremos a confirmação e os dados da inscrição para este endereço.</p>
                   </div>}
+                  {fee > 0 && <p>Taxa de inscrição: <strong>{money(fee)}</strong></p>}
+                  {!form.kits.length && fee > 0 && <p>Total: <strong>{money(fee)}</strong></p>}
                   {!!form.kits.length && (
                     <fieldset>
                       <legend className={styles.legend}>
@@ -341,7 +344,7 @@ export default function RegistrationFormView({ slug }: { slug: string }) {
                       ))}
                       <div className={styles.total} aria-live="polite">
                         <span>Total dos itens</span>
-                        <strong>{money(total)}</strong>
+                        <strong>{money(fee + kitTotal)}</strong>
                       </div>
                     </fieldset>
                   )}

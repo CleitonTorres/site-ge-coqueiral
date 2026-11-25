@@ -11,6 +11,7 @@ type Registration = {
   answers: Record<string, string>;
   kits: { id: string; name: string; quantity: number; subtotalCents: number }[];
   totalCents: number;
+  registrationFeeCents?: number;
   driveFolderId?: string;
   documents?: { id: string; name: string }[];
 };
@@ -180,6 +181,7 @@ export default function ReceivedRegistrations() {
                     </>
                   )}
                   <p>
+                    {!!record.registrationFeeCents && <p>Taxa de inscrição: {money(record.registrationFeeCents)}</p>}
                     <strong>Total: {money(record.totalCents)}</strong>
                   </p>
                   <h3>Anexos</h3>

@@ -48,7 +48,7 @@ export default function Page(){
                         alt=""
                         width={970}
                         height={350}
-                        src={'/images/projetos/acampa-canoa/acampa-canoa01.jpg'}
+                        src={'/images/projetos/acampa-canoa/acampa2026-01.jpg'} 
                         className={styles.image}
                     />
                     <br />
@@ -66,16 +66,12 @@ export default function Page(){
                     </p>
                     <br />
                     <Carrocel urlImages={[
-                        '/images/projetos/acampa-canoa/acampa-canoa (1).jpeg',
-                        '/images/projetos/acampa-canoa/acampa-canoa (1).jpg',
-                        '/images/projetos/acampa-canoa/acampa-canoa (2).jpeg',
-                        '/images/projetos/acampa-canoa/acampa-canoa (2).jpg',
-                        '/images/projetos/acampa-canoa/acampa-canoa (3).jpeg',
-                        '/images/projetos/acampa-canoa/acampa-canoa (3).jpg',
-                        '/images/projetos/acampa-canoa/acampa-canoa (4).jpg',
-                        '/images/projetos/acampa-canoa/acampa-canoa (5).jpg',
-                        '/images/projetos/acampa-canoa/acampa-canoa (6).jpg',
-                        '/images/projetos/acampa-canoa/acampa-canoa (7).jpg',
+                        '/images/projetos/acampa-canoa/acampa2026 (1).jpg',
+                        '/images/projetos/acampa-canoa/acampa2026 (2).jpg',
+                        '/images/projetos/acampa-canoa/acampa2026 (3).jpg',
+                        '/images/projetos/acampa-canoa/acampa2026 (4).jpg',
+                        '/images/projetos/acampa-canoa/acampa2026 (5).jpg',
+                        '/images/projetos/acampa-canoa/acampa2026 (6).jpg'
                     ]} />
                     <br />
 

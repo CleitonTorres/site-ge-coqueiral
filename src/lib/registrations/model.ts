@@ -1,6 +1,13 @@
 export type RegistrationField = { id: string; label: string; type: 'text' | 'email' | 'tel' | 'textarea' | 'select'; required: boolean; options?: string[] };
 export type Kit = { id: string; name: string; description: string; priceCents: number; maxQuantity: number };
-export type RegistrationForm = { slug: string; title: string; description: string; instructions: string; open: boolean; driveFolderId: string; fields: RegistrationField[]; kits: Kit[]; maxFiles: number; maxFileSizeMB: number; filesRequired: boolean; revision: string };
+export type RegistrationForm = { slug: string; title: string; description: string; instructions: string; open: boolean; driveFolderId: string; fields: RegistrationField[]; kits: Kit[]; maxFiles: number; maxFileSizeMB: number; filesRequired: boolean; revision: string; pixExpirationHours?: number; registrationFeeCents?: number };
+export type RegistrationPayment = { status: 'pending' | 'creating' | 'awaiting-payment' | 'paid' | 'expired' | 'review-required' | 'not-required'; confirmed: boolean; amountCents: number; expirationSeconds: number; txid?: string; copyPaste?: string; expiresAt?: string; confirmedAt?: string; endToEndId?: string };
+export function initialPayment(totalCents: number, form: RegistrationForm): RegistrationPayment {
+  if (!Number.isSafeInteger(totalCents) || totalCents < 0) throw new Error('Total inválido.');
+  const hours = form.pixExpirationHours ?? 24;
+  if (!Number.isInteger(hours) || hours < 1 || hours > 720) throw new Error('O prazo do Pix deve ser de 1 a 720 horas.');
+  return {status: totalCents === 0 ? 'not-required' : 'pending', confirmed: false, amountCents: totalCents, expirationSeconds: hours * 3600};
+}
 export type PublicForm = Omit<RegistrationForm, 'driveFolderId'>;
 export const DEFAULT_REGISTRATION_DRIVE_ROOT = '1U6bQrAscHz_oso-vQAdE4TdeCjSNQh7G';
 export const acceptedTypes = ['application/pdf', 'image/jpeg', 'image/png', 'image/webp'];
@@ -34,6 +41,9 @@ export function validateForm(value: unknown): RegistrationForm {
   if (typeof f.driveFolderId !== 'string' || (f.driveFolderId && !/^[\w-]{10,200}$/.test(f.driveFolderId))) throw new Error('Informe um ID válido de pasta do Drive ou deixe vazio para usar o padrão.');
   if (!Number.isInteger(f.maxFiles) || f.maxFiles < 0 || f.maxFiles > 5 || !Number.isInteger(f.maxFileSizeMB) || f.maxFileSizeMB < 1 || f.maxFileSizeMB > 10 || (f.filesRequired && !f.maxFiles)) throw new Error('Configure até 5 anexos de até 10 MB cada.');
   if (!Array.isArray(f.fields) || !f.fields.length || f.fields.length > 30 || !Array.isArray(f.kits) || f.kits.length > 30) throw new Error('Configure entre 1 e 30 campos e até 30 kits.');
+  initialPayment(0, f);
+  const registrationFeeCents = f.registrationFeeCents === undefined ? 0 : f.registrationFeeCents;
+  if (!Number.isSafeInteger(registrationFeeCents) || registrationFeeCents < 0 || registrationFeeCents > 10000000) throw new Error('A taxa deve estar entre R$ 0 e R$ 100.000.');
   const ids = new Set<string>();
   for (const field of f.fields) {
     if (!field || typeof field.id !== 'string' || !idPattern.test(field.id) || field.id.length > 80 || ids.has(field.id) || typeof field.label !== 'string' || !field.label.trim() || field.label.length > 200 || !['text','email','tel','textarea','select'].includes(field.type) || typeof field.required !== 'boolean') throw new Error('Revise os campos: identificadores únicos, título e tipo são obrigatórios.');
@@ -46,7 +56,7 @@ export function validateForm(value: unknown): RegistrationForm {
     ids.add(kit.id);
   }
   // Persist only declared properties, never Mongo operators or client-provided revision.
-  return { slug: f.slug, title: f.title.trim(), description: f.description, instructions: f.instructions, open: f.open, driveFolderId: f.driveFolderId || DEFAULT_REGISTRATION_DRIVE_ROOT, fields: f.fields.map(field => ({id: field.id, label: field.label.trim(), type: field.type, required: field.required, ...(field.type === 'select' ? {options: field.options} : {})})), kits: f.kits.map(kit => ({id: kit.id, name: kit.name.trim(), description: kit.description, priceCents: kit.priceCents, maxQuantity: kit.maxQuantity})), maxFiles: f.maxFiles, maxFileSizeMB: f.maxFileSizeMB, filesRequired: f.filesRequired, revision: '' };
+  return { registrationFeeCents, pixExpirationHours: f.pixExpirationHours ?? 24, slug: f.slug, title: f.title.trim(), description: f.description, instructions: f.instructions, open: f.open, driveFolderId: f.driveFolderId || DEFAULT_REGISTRATION_DRIVE_ROOT, fields: f.fields.map(field => ({id: field.id, label: field.label.trim(), type: field.type, required: field.required, ...(field.type === 'select' ? {options: field.options} : {})})), kits: f.kits.map(kit => ({id: kit.id, name: kit.name.trim(), description: kit.description, priceCents: kit.priceCents, maxQuantity: kit.maxQuantity})), maxFiles: f.maxFiles, maxFileSizeMB: f.maxFileSizeMB, filesRequired: f.filesRequired, revision: '' };
 }
 export function validateAnswers(form: PublicForm, value: unknown) {
   const payload = value as { answers?: Record<string, unknown>; quantities?: Record<string, unknown> };
@@ -67,6 +77,7 @@ export function validateAnswers(form: PublicForm, value: unknown) {
     if (typeof quantity !== 'number' || !Number.isInteger(quantity) || quantity < 0 || quantity > kit.maxQuantity) throw new Error(`Informe uma quantidade de 0 a ${kit.maxQuantity} para ${kit.name}.`);
     return { ...kit, quantity, subtotalCents: kit.priceCents * quantity };
   }).filter(kit => kit.quantity > 0);
-  if (form.kits.length && !kits.length) throw new Error('Escolha a quantidade de pelo menos um kit.');
-  return { answers, kits, totalCents: kits.reduce((sum, kit) => sum + kit.subtotalCents, 0) };
+  const registrationFeeCents = form.registrationFeeCents ?? 0;
+  if (form.kits.length && !kits.length && registrationFeeCents === 0) throw new Error('Escolha a quantidade de pelo menos um kit.');
+  return { answers, kits, registrationFeeCents, totalCents: kits.reduce((sum, kit) => sum + kit.subtotalCents, registrationFeeCents) };
 }

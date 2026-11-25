@@ -1,0 +1,9 @@
+.errorNotice {
+  padding: 0.85rem 1rem;
+  border: 1px solid #f2b8b5;
+  border-inline-start: 4px solid #b42318;
+  border-radius: 0.5rem;
+  background: #fff1f0;
+  color: #791e19;
+  overflow-wrap: anywhere;
+}
