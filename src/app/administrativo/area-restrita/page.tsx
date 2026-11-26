@@ -223,12 +223,13 @@ function Page() {
         formData.append("destinationFolder", "uploads-imagens-news");
         formData.append("bucketName", "site-coqueiral-storage");
 
+        const uploadAuthorization = await axios.post('/api/uploads/autorizar');
         const respUpload = await axios.post(
           `${process.env.URL_UPLOAD}/uploadImagens/`,
           formData,
           {
             headers: {
-              Authorization: `Bearer ${context.dataUser.token}`,
+              Authorization: `Bearer ${uploadAuthorization.data.ticket}`,
             },
           },
         );
