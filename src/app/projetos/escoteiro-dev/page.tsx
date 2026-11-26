@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import ShareButton from '@/components/layout/shareButton/shareButton';
+import AprenderHighlight from '@/components/layout/aprenderHighlight/aprenderHighlight';
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
@@ -31,6 +32,7 @@ export default function Page(){
     return(
         <Section customClass={['flexCollTop', 'fullWidth']}>
             <h1 className={styles.title}>Escoteiro Dev</h1>
+            <AprenderHighlight projectPage />
             <div className={styles.conteiner}>
                 <div style={{width: '100%', display: 'flex', justifyContent: 'flex-end', padding: 10}}>
                     <ShareButton
@@ -82,9 +84,21 @@ export default function Page(){
                     </p>
                     <br />
                     <p className={styles.destaque}>
-                        Clique <Link href={'https://docs.google.com/forms/d/e/1FAIpQLSf92qJptoHYGmj4R5zopAYTVvY9-nmpZLs2XuYAchpvGOueVA/viewform?usp=sharing&ouid=101627827701717184070'} target="_blank" rel="noopener noreferrer">
-                                aqui
-                            </Link> para se inscrever no curso Escoteiro Dev.
+                        Clique aqui (mátriculas encerradas para 2026) para se inscrever no curso Escoteiro Dev.
+                    </p>
+                    <br />
+
+                    <h2 className={styles.subTitle}>Aprender - Trilha Digital</h2>
+                    <p className={styles.paragraph}>
+                        A plataforma Aprender - Trilha Digital foi criada pelo gestor do projeto, Cleiton Torres Machado, como ferramenta de apoio às atividades do Escoteiro Dev. Ela reúne ambientes simulados de navegador web, editor de texto, planilhas e editor de código, além de treino de digitação, para que os participantes aprendam praticando.
+                    </p>
+                    <p className={styles.paragraph}>
+                        A plataforma conta com dois módulos implementados: Informática Básica, com 12 aulas, e Programação Básica, com 40 aulas. No módulo de programação, os alunos desenvolvem um site e dois jogos, aplicando os conhecimentos em projetos práticos.
+                    </p>
+                    <p className={styles.paragraph}>
+                        <a className={styles.link} href="https://aprender.grupoescoteirocoqueiral.org.br/" target="_blank" rel="noopener noreferrer">
+                            Acesse a plataforma Aprender - Trilha Digital (abre em nova aba)
+                        </a>
                     </p>
                     <br />
 
@@ -198,7 +212,8 @@ export default function Page(){
                         •	Acesso gratuito às aulas e materiais didáticos. <br />
                         •	Disponibilização pública e gratuita dos projetos criados (licença livre). <br />
                         •	Exposição ou mostra pública dos resultados em espaço cultural ou escola local. <br />
-                        •	Produção de duas apostilas (Informática Básica e Programação Básica) digitais com todo o conteúdo programático para acesso público.
+                        •	Produção de duas apostilas (Informática Básica e Programação Básica) digitais com todo o conteúdo programático para acesso público. <br />
+                        • Disponibilização da plataforma Aprender - Trilha Digital como ferramenta educativa do projeto, com os módulos de Informática Básica (12 aulas) e Programação Básica (40 aulas), ambientes simulados e treino de digitação.
 
                     </p>
                     <br />
@@ -251,7 +266,7 @@ export default function Page(){
                     </p>
                     <br />
 
-                    <h2 className={styles.subTitle}>
+                    {/* <h2 className={styles.subTitle}>
                         Custos para Captação via Lei de Incentivo. Para continuidade do projeto.
                     </h2>
                     <p className={styles.paragraph}>
@@ -259,7 +274,7 @@ export default function Page(){
                         ●   Coordenação e captação de recurso (10 meses): R$ 4.000,00. <br />
                         ●   Materiais e insumos (10 meses): R$ 1.687,20. <br />
                         ●   Divulgação, campanhas, impressão de folhetos e materiais gráficos (10 meses): R$ 1.000,00.
-                    </p>
+                    </p> */}
                 </div>
             </div>
             <div style={{

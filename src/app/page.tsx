@@ -6,6 +6,7 @@ import Projetos from '@/components/layout/projetos/projetos';
 import NewsHomeSection from '@/components/layout/newsHomeSection/newsHomeSection';
 import InstagramFeed from '@/components/layout/feeds/feeds';
 import OpenRegistrations from '@/components/layout/openRegistrations/openRegistrations';
+import AprenderHighlight from '@/components/layout/aprenderHighlight/aprenderHighlight';
 import styles from './page.module.css';
 
 export const metadata: Metadata = {
@@ -44,6 +45,7 @@ export default function Home() {
         </div>
         <p>O movimento escoteiro no Brasil</p>
       </section>
+      <AprenderHighlight />
       <Projetos resume />
       <OpenRegistrations />
       <section className={styles.opportunities} aria-labelledby="opportunities-heading">

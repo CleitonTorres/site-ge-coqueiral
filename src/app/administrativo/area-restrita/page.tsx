@@ -181,7 +181,7 @@ function Page() {
             Authorization: `Bearer ${context.dataUser.token}`,
           },
         },
-      )
+      ) 
       .then((response) => {
         console.log(response.data);
         setDataNewUser({} as ProfileProps);
