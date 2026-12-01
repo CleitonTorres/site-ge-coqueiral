@@ -7,6 +7,7 @@ import CardEmpresaParceira from '@/components/layout/cardEmpresaParceira/cardEmp
 import Link from 'next/link';
 import { Metadata } from 'next';
 import ShareButton from '@/components/layout/shareButton/shareButton';
+import { InstagramReel } from '@/components/layout/reelsInstagram/reels';
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
@@ -125,20 +126,14 @@ export default function Page(){
                         A primeira edição do foi o Acampa Canoa 2025, que aconteceu de 07 à 09/02/2025, reuniu 22 jovens de diferentes grupos escoteiros, de diferentes localidades como Cachoeiro de Itapemirim, Vila Velha, Vitória e Aracruz. E a expectativa para o Acampa Canoa 2026 é aumentar nossa capacidade de infra para atender ao menos 32 jovens, incluindo jovens escoteiros de Linhares.<br/>
                     </p>
                     <br />
+                    <InstagramReel url="https://www.instagram.com/reel/DF6aIsWMokG/" />
+                    <br /><br />
+
                     <h2 className={styles.subTitle}>A Segunda Edição do Acampa Canoa (2026)</h2>
                     <p className={styles.paragraph}>
                         A segunda edição do Acampa Canoa aconteceu de 23 a 25/01/2026, e contou com a participação de jovens escoteiros do Ramo Sênior (15 a 17 anos) de diversos grupos escoteiros do Espírito Santo, totalizando 38 participantes jovem e 25 adultos voluntários distribuidos entre escotistas e equipe de serviço.
                     </p>
-                    <br />
-                    <iframe 
-                        className={styles.video}
-                        src="https://www.youtube.com/embed/YLkBr_TdjeM?si=AywYpcNHWKTxTCdZ" 
-                        title="Acampa Canoa — vídeo da primeira edição" loading="lazy"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-                    >
-                    </iframe><br />
-                    <p className={styles.paragraph}>Acampa Canoa 1ª Edição (07 à 09/02/2025)</p>
-                    <br /><br />
+                    <InstagramReel url="https://www.instagram.com/reel/DUBueAjEk46/" />
 
                     <h2 className={styles.subTitle}>Justificativa do Projeto</h2>
                     <p className={styles.paragraph}>
